@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LUNARA — Wear Your Mood</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lang-bar"><div class="container lang-bar-inner"><button id="langToggleBtn" class="lang-btn" type="button">English</button></div></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-lockup">
+        <span class="brand-name">LUNARA</span>
+        <span id="brandTagText" class="brand-tag">ارتدي مزاجك</span>
+      </div>
+      <button id="ordersVaultBtn" class="lang-btn" type="button" style="margin-inline-end:8px;">الطلبات 🔒</button>
+      <button id="openCartBtn" class="cart-btn" type="button">
+        <span id="bagLabelText">الحقيبة</span> (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Opening Showcase">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p id="heroEyebrowText" class="hero-eyebrow">إصدار الفرو · 001</p>
+      <h1 id="heroTitleText" class="hero-title">ارتدي مزاجك.</h1>
+      <p id="heroSubtitleText" class="hero-subtitle">قصّات فرو صناعي فاخرة بدرجات الوردي المطفي والأسود الليلي والعاجي الناعم.</p>
+      <a id="heroCtaText" href="#catalog" class="hero-cta">اكتشفي التشكيلة</a>
+    </div>
+  </section>
+
+  <div id="tickerText" class="ticker">لونارا ✦ ارتدي مزاجك ✦ تشكيلة الفرو ✦ توصيل لجميع المحافظات ✦</div>
+
+  <main id="catalog" class="container">
+    <div id="catalogGrid" class="catalog-grid"></div>
+  </main>
+
+  <section id="sizeGuideSection" class="container size-guide-section" aria-label="Size Guide">
+    <div class="size-guide-head">
+      <div>
+        <h2 id="sizeGuideTitle">دليل المقاسات — مجموعة الجاكيت بألوانه</h2>
+        <p id="sizeGuideSub" class="card-sub">قياسات تقريبية بالسم لقصّة الفرو البوكسي القصيرة.</p>
+      </div>
+      <div class="colorway-chips">
+        <span class="chip"><i style="background:#d8a7b1"></i> Dusty Pink · وردي مطفي</span>
+        <span class="chip"><i style="background:#1b1518"></i> Midnight Black · أسود ليلي</span>
+        <span class="chip"><i style="background:#f5f0eb"></i> Soft Ivory · عاجي ناعم</span>
+      </div>
+    </div>
+    <div id="sizeGuideTableWrap"></div>
+  </section>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2 id="cartTitleText">حقيبتك</h2>
+      <button id="closeCartBtn" type="button" aria-label="Close bag">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span id="cartTotalLabel">الإجمالي</span>
+        <strong id="cartTotal">EGP 0</strong>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <label>
+          <span id="nameLabelText">الاسم الكامل</span>
+          <input type="text" name="customerName" required placeholder="Your name" />
+        </label>
+        <label>
+          <span id="phoneLabelText">رقم الهاتف / واتساب</span>
+          <input type="tel" name="phone" required placeholder="+20 10..." />
+        </label>
+        <label>
+          <span id="addressLabelText">عنوان التوصيل</span>
+          <input type="text" name="address" required placeholder="Street, District, City" />
+        </label>
+        <fieldset class="payment-fieldset">
+          <legend id="paymentLegendText">طريقة الدفع</legend>
+          <label class="radio-row"><input type="radio" name="payment" value="Cash on Delivery" checked /> <span class="pm-label">Cash on Delivery</span></label>
+          <label class="radio-row"><input type="radio" name="payment" value="InstaPay" /> <span class="pm-label">InstaPay</span></label>
+          <label class="radio-row"><input type="radio" name="payment" value="Vodafone Cash" /> <span class="pm-label">Vodafone Cash</span></label>
+          <label class="radio-row"><input type="radio" name="payment" value="Card" /> <span class="pm-label">Debit / Credit Card</span></label>
+        </fieldset>
+        <fieldset class="payment-fieldset">
+          <legend id="modeLegendText">طريقة تأكيد الطلب</legend>
+          <label class="radio-row"><input type="radio" name="orderMode" value="site" checked /> <span id="modeSiteLabel">إتمام الطلب على الموقع (إشعار تلقائي لواتساب 01280329813)</span></label>
+          <label class="radio-row"><input type="radio" name="orderMode" value="whatsapp" /> <span id="modeWaLabel">إرسال التفاصيل يدويًا عبر واتساب</span></label>
+        </fieldset>
+        <p id="paymentNote" class="payment-note"></p>
+        <button id="whatsappOrderBtn" type="submit" class="primary-btn">Place Order via WhatsApp</button>
+        <button id="copySummaryBtn" type="button" class="secondary-btn">Copy Order Summary</button>
+      </form>
+      <form name="lunara-orders" method="POST" data-netlify="true" hidden>
+        <input type="hidden" name="form-name" value="lunara-orders" />
+        <input type="text" name="orderId" />
+        <input type="text" name="customerName" />
+        <input type="text" name="phone" />
+        <input type="text" name="address" />
+        <input type="text" name="payment" />
+        <input type="text" name="total" />
+        <textarea name="summary"></textarea>
+      </form>
+      <div id="orderStatus" class="order-status" role="status"></div>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+
+  <div id="vaultModal" class="vault-modal" aria-hidden="true">
+    <div class="vault-card">
+      <div class="cart-header">
+        <h2 id="vaultTitle">سجل الطلبات المحمي</h2>
+        <button id="closeVaultBtn" type="button">✕</button>
+      </div>
+      <div class="vault-body">
+        <div id="vaultLockBox" class="checkout-form">
+          <label>
+            <span id="vaultPassLabel">أدخل الباسورد لفتح الطلبات</span>
+            <input id="vaultPassInput" type="password" placeholder="••••••••" />
+          </label>
+          <button id="vaultUnlockBtn" type="button" class="primary-btn">دخول</button>
+          <p id="vaultMsg" class="order-status"></p>
+        </div>
+        <div id="vaultOrdersBox" style="display:none;">
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <button id="vaultExportBtn" type="button" class="secondary-btn">تصدير CSV</button>
+            <button id="vaultLockBtn" type="button" class="secondary-btn">قفل</button>
+          </div>
+          <div id="vaultOrdersList" class="cart-items" style="padding:0;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
